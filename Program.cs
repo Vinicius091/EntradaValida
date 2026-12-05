@@ -1,20 +1,24 @@
-﻿Console.WriteLine("--- Entrada Válida ---\n");
+﻿int numero;
 
-int numeroDigitado = -1;
+Console.WriteLine("--- Entrada Válida ---\n");
 
-while (numeroDigitado < 0 || numeroDigitado > 9)
+Console.Write("Digite um número entre 1 e 9 (ou 0 para cancelar)...: ");
+numero = Convert.ToInt32(Console.ReadLine());
+
+while (numero < 0 || numero > 9)
 {
-    Console.Write("Digite um número entre 1 e 9 (ou 0 para cancelar)...: ");
-    numeroDigitado = Convert.ToInt32(Console.ReadLine());
+    Console.WriteLine("Número invalido!");
+    Console.Write("Digite novamente: ");
+    numero = Convert.ToInt32(Console.ReadLine());
 }
 
-if (numeroDigitado == 0)
+if (numero > 0)
 {
-    Console.WriteLine("\nOperação cancelada.");
+    Console.WriteLine($"Número escolhido: {numero}");
 }
 else
 {
-    Console.WriteLine($"\nNúmero selecionado = {numeroDigitado}");
+    Console.WriteLine("Voce cancelou a operação.");
 }
 
 Console.WriteLine("\nVolte sempre!");
